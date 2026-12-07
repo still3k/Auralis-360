@@ -1,10 +1,10 @@
 {
-    "version":  "1.3.9",
-    "sha256":  "e84e6f981e840d25faaeba72b731713e4b6729bc09229ffdde59a145697cfd32",
-    "notes":  "v1.3.9：自研零延迟 3 级非均匀分区实时 MIMO 频域卷积引擎，统一真指数斜率 De-reverb，升级 8-tap Sinc 分数校准延迟与 32-tap 桥接重采样，新增可选 -0.5 dBTP 护耳限幅器，修正 Pre-Fader 输入电平表并全量原子化线程安全",
+    "version":  "1.4.0",
+    "sha256":  "3fbd4c8640cf975c2e49af3dffba3fe5810f2021e2a002c84f52d479233db96f",
+    "notes":  "v1.4.0：新增明暗主题自动跟随系统（自动/白天/黑夜三态切换与状态持久化），主界面新增方位快捷监听组（前LR/左/右）支持独立与叠加 Solo/Mute，优化工具栏清M/清S布局与提示",
     "urls":  [
-                 "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.3.9.exe",
-                 "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.3.9.exe",
-                 "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.3.9.exe"
+                 "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.0.exe",
+                 "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.0.exe",
+                 "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.0.exe"
              ]
 }
