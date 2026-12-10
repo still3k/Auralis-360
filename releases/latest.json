@@ -1,10 +1,10 @@
 {
-    "version":  "1.4.0",
-    "sha256":  "3fbd4c8640cf975c2e49af3dffba3fe5810f2021e2a002c84f52d479233db96f",
-    "notes":  "v1.4.0：新增明暗主题自动跟随系统（自动/白天/黑夜三态切换与状态持久化），主界面新增方位快捷监听组（前LR/左/右）支持独立与叠加 Solo/Mute，优化工具栏清M/清S布局与提示",
-    "urls":  [
-                 "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.0.exe",
-                 "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.0.exe",
-                 "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.0.exe"
-             ]
+    "version": "1.4.1",
+    "sha256": "e1d27428e8b162cd9ee4716a7104a3cccd10c61dc49ed86695e94fadcfc814fe",
+    "notes": "v1.4.1：新增 53 套国际标准扬声器制式与 242 组缩混兼容矩阵、内置 249 款开源 AutoEq 耳机校准预设库，新增 SADIE II 同源公开 5 套精确左右镜像对称头耳模型（KU 100 / KEMAR / 大耳 H8 / 中耳 H12 / 小耳 H3）真棚 BRIR 直达声换头与三参数（头围/耳屏距/耳廓高）自动匹配",
+    "urls": [
+        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.1.exe",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.1.exe",
+        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.1.exe"
+    ]
 }
