@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") || "light dark";
+    } catch (e) {}
+  </script>
+  <title>聆境 · Auralis 360 — 跨平台多声道 BRIR / 虚拟声学棚双耳监听软件</title>
+  <meta name="description" content="聆境 · Auralis 360 是一款面向 Windows 与 macOS 的专业 5.1 / 7.1.4 / 9.1.6 双耳空间音频监听软件，内置双引擎虚拟声学棚、11 款参考音箱建模、53 套扬声器制式与 249 款 AutoEq 耳机校准库。" />
+  <link rel="icon" type="image/png" href="assets/app_icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef3f8;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+      --accent: #008294;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(0, 130, 148, 0.1);
+      --ok: #059669;
+      --warn: #d97706;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --glass: rgba(255, 255, 255, 0.78);
+      --radius: 16px;
+      --max-w: 1120px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #080f16;
+        --bg-elev: #0f1a24;
+        --bg-soft: #142330;
+        --text: #e6f1f6;
+        --text-sub: #8eaab8;
+        --border: rgba(148, 197, 218, 0.14);
+        --accent: #22d3ee;
+        --accent-2: #38bdf8;
+        --accent-soft: rgba(34, 211, 238, 0.12);
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+        --glass: rgba(10, 19, 28, 0.78);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: #080f16;
+      --bg-elev: #0f1a24;
+      --bg-soft: #142330;
+      --text: #e6f1f6;
+      --text-sub: #8eaab8;
+      --border: rgba(148, 197, 218, 0.14);
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      --glass: rgba(10, 19, 28, 0.78);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef3f8;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --border: rgba(15, 23, 42, 0.1);
+      --accent: #008294;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(0, 130, 148, 0.1);
+      --ok: #059669;
+      --warn: #d97706;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --glass: rgba(255, 255, 255, 0.78);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 0.14em 0.42em;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      width: min(var(--max-w), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* 顶部导航 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--glass);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.94rem;
+    }
+    .nav-links a { color: var(--text-sub); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn .label-light { display: none; }
+    .theme-btn .label-dark { display: inline; }
+    @media (prefers-color-scheme: dark) {
+      .theme-btn .label-light { display: inline; }
+      .theme-btn .label-dark { display: none; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .label-light { display: inline; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-btn .label-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .label-light { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-btn .label-dark { display: inline; }
+
+    /* Hero 首屏 */
+    .hero {
+      position: relative;
+      padding: 68px 0 48px;
+      background:
+        radial-gradient(640px 320px at 50% -60px, var(--accent-soft), transparent 72%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    h1 {
+      margin: 16px 0 14px;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 1.06rem;
+      color: var(--text-sub);
+      max-width: 560px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04131a;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .btn-primary { color: #ffffff; }
+    @media (prefers-color-scheme: light) {
+      .btn-primary { color: #ffffff; }
+    }
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .mirror-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+    .mirror-select {
+      font: inherit;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+
+    .hero-shot {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-shot img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .hero-shot-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* 通用区块 */
+    section { padding: 56px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.015em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--text-sub);
+      max-width: 680px;
+    }
+
+    /* 数据亮点条 */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .stat-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-label { font-size: 0.86rem; color: var(--text-sub); margin-top: 4px; }
+
+    /* Bento 特性卡片 */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-wide { grid-column: span 2; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--text-sub); font-size: 0.93rem; }
+
+    /* 截图画廊 */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .shot-card img { border-radius: 10px; width: 100%; }
+    .shot-card figcaption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* 下载与版本信息卡 */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .dl-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .dl-card h3 { margin: 0; font-size: 1.2rem; }
+    .dl-meta { font-size: 0.86rem; color: var(--text-sub); }
+    .dl-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+    }
+    .dl-list li { margin-bottom: 5px; }
+    .dl-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+
+    .release-box {
+      margin-top: 18px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 0.9rem;
+    }
+    .sha-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+    .copy-btn {
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+
+    /* 场景教程 Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .tab-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .tab-panel[hidden] { display: none; }
+    .steps {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+    .steps li { margin-bottom: 10px; }
+    .tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* FAQ 原生手风琴（遵循 Modern Web Guidance） */
+    .accordion { display: grid; gap: 10px; }
+    .accordion details {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 18px;
+    }
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::before {
+      content: "▸";
+      display: inline-block;
+      color: var(--accent);
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .accordion details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before { transition: transform 0.2s ease; }
+    }
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .accordion details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion details::details-content {
+        transition: block-size 0.26s ease, content-visibility 0.26s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .faq-body {
+      padding: 0 0 16px 20px;
+      color: var(--text-sub);
+      font-size: 0.93rem;
+    }
+
+    /* 边界声明与页脚 */
+    .notice {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* 响应式适配（平板 / 手机） */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .bento { grid-template-columns: 1fr; }
+      .card-wide { grid-column: auto; }
+      .dl-grid, .gallery { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/app_icon.png" alt="Auralis 360 图标" />
+        <span>聆境 · Auralis 360</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">核心特性</a>
+        <a href="#preview">界面预览</a>
+        <a href="#download">高速下载</a>
+        <a href="#guide">安装与教程</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="切换明暗主题">
+          <span class="label-dark">☾ 深色</span>
+          <span class="label-light">☀ 浅色</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span>最新版 <strong id="verBadge">v1.4.12</strong> · Windows &amp; macOS 通用</span>
+            </span>
+            <h1>用普通监听耳机，<br/>听见真实 7.1.4 全景声混音棚</h1>
+            <p class="hero-sub">
+              <strong>聆境 · Auralis 360</strong> 是一款跨平台多声道 BRIR 与参数化虚拟声学棚双耳监听软件，提供 <strong>独立桌面版 / VST3 / AU</strong> 三种形态，让混音师与发烧友在耳机上获得自然外化的空间声场。
+            </p>
+            <div class="cta-group">
+              <a id="heroWinBtn" class="btn btn-primary" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_Win_Latest.zip">
+                下载 Windows 便携版
+              </a>
+              <a id="heroMacBtn" class="btn btn-secondary" href="#download">
+                获取 macOS 版
+              </a>
+              <a class="btn btn-secondary" href="#guide">3 分钟上手教程</a>
+            </div>
+            <div class="mirror-bar">
+              <label for="mirrorSelect">国内下载线路：</label>
+              <select id="mirrorSelect" class="mirror-select" aria-label="选择下载镜像线路">
+                <option value="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/">国内加速 1（ghfast.top · 推荐）</option>
+                <option value="https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/">国内加速 2（gh-proxy.com）</option>
+                <option value="https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/">国内加速 3（gh-proxy.org）</option>
+                <option value="https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/">GitHub 官方直连（海外/代理）</option>
+              </select>
+              <span id="liveStatus">已连接国内高速镜像</span>
+            </div>
+          </div>
+          <div class="hero-shot">
+            <img src="assets/ui_main_cn.png" alt="聆境 Auralis 360 主监听界面" loading="eager" />
+            <div class="hero-shot-cap">
+              <span>真棚 BRIR / 虚拟声学棚双引擎实时切换</span>
+              <span>零延迟 MIMO 卷积 · 10 套明暗主题</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" aria-label="核心规格数据">
+          <div class="stat-card">
+            <div class="stat-num">9 棚 + 11 箱</div>
+            <div class="stat-label">虚拟声学棚预设与监听音箱建模</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">53 套制式</div>
+            <div class="stat-label">242 组国际标准扬声器缩混矩阵</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">249 款耳机</div>
+            <div class="stat-label">内置开源 AutoEq 参量校准预设库</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">0 延迟</div>
+            <div class="stat-label">自研 3 级非均匀分区频域 MIMO 卷积</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>双引擎声学架构，为专业监听与发烧听歌而生</h2>
+          <p>从真实录音棚实测脉冲到参数化虚拟听音室，全链路 32-bit 浮点纯线性处理，拒绝“头中效应”。</p>
+        </div>
+        <div class="bento">
+          <article class="card card-wide">
+            <span class="card-tag">v1.4.12 全新双引擎</span>
+            <h3>真棚 BRIR 卷积 + 参数化虚拟声学棚一键切换</h3>
+            <p>内置 SADIE II 约克大学真力 7.1.4 实测听音室，支持拖入自定义多声道 <code>.wav</code>、<code>.aural</code> 与 4 阶 HOA <code>.srir</code> 档案；同时全新内置参数化虚拟声学棚（25 抽头鞋盒镜像源 + 24 通道 Jot FDN + 32 节点球顶 HRIR），提供 9 套经典房间预设，实时调节氛围感、房间尺度（70%–150%）与天空层仰角（±15°）。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">11 款参考音箱</span>
+            <h3>经典监听音箱 FIR 频响建模</h3>
+            <p>虚拟棚模式下提供平直参考及 Model A–K 共 11 款 256-tap 参考监听音箱风格模拟，不叠加于实测真棚，避免双重染色。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">个体化换头</span>
+            <h3>SADIE II 5 套镜像对称头耳模型</h3>
+            <p>输入头围、耳屏距与外耳廓高度三参数，自动匹配最贴近个人外耳定位线索的头耳模型，支持真棚直达声换头与 4 阶 <code>.srir</code> 全空间 MagLS 瞬切。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">专业监听工具</span>
+            <h3>Pro-Q 风格 7 段 EQ 与 249 款耳机库</h3>
+            <p>实时 RTA 频谱叠加 7 段参量均衡，内置 249 款开源 AutoEq 耳机预设；标配真指数斜率 De-reverb、K 加权响度配平 Bypass、Dim (-20 dB)、A/B 对比槽与可选 -0.5 dBTP 护耳限幅。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">多声道制式</span>
+            <h3>53 套国际标准制式与 3D 房间视图</h3>
+            <p>覆盖 Dolby Atmos 7.1.4 / 9.1.6、ITU-R、MPEG-H、Auro-3D 与 NHK 22.2，支持一键缩混检查与单路 Mute / Solo 独听。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section id="preview">
+      <div class="container">
+        <div class="sec-head">
+          <h2>界面预览</h2>
+          <p>原生中文界面，支持经典 / 樱花粉雪 / 冰雪 / 马卡龙 / 糖果弹窗共 10 套明暗主题，并自动跟随系统深浅色。</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot-card">
+            <img src="assets/ui_room_final.png" alt="3D 听音室视图与声道控制" loading="lazy" />
+            <figcaption>3D 可视化听音室视图 · 逐路电平表与一键 Mute / Solo</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/ui_eq_final.png" alt="实时 RTA 频谱与耳机校准 EQ" loading="lazy" />
+            <figcaption>Pro-Q 风格 7 段监听 EQ · 249 款 AutoEq 耳机校准预设</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+      <div class="container">
+        <div class="sec-head">
+          <h2>免费下载（国内免梯子高速线路）</h2>
+          <p>如遇到某个加速节点较慢，可在页面顶部切换「国内下载线路」。</p>
+        </div>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <h3>Windows 版（Win 10 / 11 64 位）</h3>
+            <div class="dl-meta">形态：Standalone 绿色便携版 + VST3 · 支持软件内一键热更新</div>
+            <ul class="dl-list">
+              <li>下载便携压缩包解压即用，建议解压至非系统盘（如 <code>D:\Auralis360\</code>）；</li>
+              <li>内置 WASAPI Loopback 跨设备直通桥接与专业实体 ASIO 直连；</li>
+              <li>单文件更新包仅约 8.3 MB，支持软件内「关于 → 检查更新」自动校验替换。</li>
+            </ul>
+            <div class="dl-btns">
+              <a id="dlWinZip" class="btn btn-primary" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_Win_Latest.zip">
+                下载便携压缩包 (.zip)
+              </a>
+              <a id="dlWinExe" class="btn btn-secondary" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.12.exe">
+                仅下载主程序 (.exe)
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <h3>macOS 版（macOS 11+ 通用版）</h3>
+            <div class="dl-meta">形态：Apple Silicon (M1–M4) &amp; Intel Universal · Standalone / VST3 / AU</div>
+            <ul class="dl-list">
+              <li>一键 <code>.pkg</code> 安装器自动装齐独立软件、VST3、AU 插件与 <strong>BlackHole 16ch</strong> 虚拟声卡；</li>
+              <li>安装后自动重启 CoreAudio 服务，<strong>无需重启电脑</strong>；</li>
+              <li>原生适配 macOS Apple Music 7.1.4 杜比全景声开箱直通。</li>
+            </ul>
+            <div class="dl-btns">
+              <a id="dlMacDmg" class="btn btn-primary" href="https://github.com/still3k/Auralis-360/releases" target="_blank" rel="noopener">
+                前往 Releases 下载 macOS 版
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/still3k/Auralis-360" target="_blank" rel="noopener">
+                查看 GitHub 仓库
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="release-box">
+          <div><strong>当前最新版本：</strong><span id="relVer">v1.4.12</span></div>
+          <div id="relNotes" style="margin-top:6px; color: var(--text-sub);">
+            v1.4.12：全新双引擎虚拟声学棚（9套专业声学房间预设 + 11款参考监听音箱FIR建模 + 氛围/尺度/天空仰角实时调节）、4阶.srir全空间MagLS换头与K加权响度配平，修复Windows原地热更新单实例锁竞态与自动代理降级直连
+          </div>
+          <div class="sha-row">
+            <span>Windows 主程序 SHA-256：</span>
+            <code id="relSha">f8a49d39df2826885d7fdcb4ad7ba0c82a72a776da663c710e6495001b238b49</code>
+            <button id="copyShaBtn" class="copy-btn" type="button">复制校验码</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section id="guide">
+      <div class="container">
+        <div class="sec-head">
+          <h2>分场景安装与使用教程</h2>
+          <p>按你的实际使用设备与场景选择对应步骤，3 分钟即可听到立体外化的全景声。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="使用场景切换">
+          <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-mac" id="tab-mac" type="button">
+            macOS 听 Apple Music 7.1.4
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-win" id="tab-win" type="button">
+            Windows 听歌 / 全景声 / 打游戏
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-daw" id="tab-daw" type="button">
+            DAW 专业混音插件
+          </button>
+        </div>
+
+        <div id="panel-mac" class="tab-panel" role="tabpanel" aria-labelledby="tab-mac">
+          <h3>macOS 开箱直通 Apple Music 杜比全景声（最推荐）</h3>
+          <ol class="steps">
+            <li>打开下载的 <code>.dmg</code>，双击运行 <code>一键安装 Auralis 360.pkg</code>，安装器会自动装齐 App、VST3/AU 与 <strong>BlackHole 16ch</strong>。</li>
+            <li>首次打开若提示“无法验证开发者”，前往「系统设置 → 隐私与安全性」底部点击 <strong>仍要打开</strong>。</li>
+            <li>启动 <strong>Auralis 360</strong>，软件会自动把系统默认输出切至 <code>BlackHole 16ch (7.1.4)</code> 并直通到你的耳机。</li>
+            <li>打开 Apple Music，进入 <code>音乐 → 设置 → 播放</code>，将杜比全景声设为 <strong>始终打开</strong>，播歌即可看到 12 路电平跳动。</li>
+          </ol>
+          <div class="tip">提示：使用 AirPods 等耳机时，请在 macOS 控制中心关闭耳机自带的“空间音频/头部追踪”，避免二次渲染。</div>
+        </div>
+
+        <div id="panel-win" class="tab-panel" role="tabpanel" aria-labelledby="tab-win" hidden>
+          <h3>Windows 虚拟声卡桥接（零 DLL 注入，绝不触发游戏反作弊）</h3>
+          <ol class="steps">
+            <li>安装免费虚拟声卡：日常听歌装 <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">VB-Cable</a>；听 7.1.4 / 9.1.6 全景声或玩多声道游戏推荐装 <a href="https://vb-audio.com/Matrix/" target="_blank" rel="noopener">VB-Audio Matrix</a>。</li>
+            <li>打开 <strong>Auralis 360</strong> → 顶栏 <code>设置 → 音频与系统设置</code>：<strong>输入源</strong>选虚拟声卡（如 <code>VBMatrix In 1</code> / <code>CABLE Input</code>），<strong>物理输出</strong>选你的实体耳机或专业声卡（支持 ASIO）。</li>
+            <li>将 Windows 系统默认播放设备切到该虚拟声卡，并在实体耳机属性中<strong>关闭</strong> Windows Sonic / Dolby Access 耳机音效。</li>
+            <li><strong>QQ 音乐 7.1.4</strong>：输出选虚拟声卡并关闭自带音效，Auralis 路由选 <code>标准 7.1.4 / QQ音乐 (SMPTE)</code>。<br/>
+                <strong>Windows 版 Apple Music 杜比全景声</strong>：普通无损直接可用；播杜比全景声需搭配 <a href="https://github.com/BestGreed/NativeSpatialPipe" target="_blank" rel="noopener">Final Spatial Audio (NSp)</a> 将 7.1.4 / 9.1.6 指向 <code>VB-Audio Matrix</code>。</li>
+          </ol>
+          <div class="tip">提示：玩 5.1 / 7.1 多声道游戏时，只需在 Windows 声音控制面板把虚拟声卡扬声器布局设为 5.1 或 7.1 即可安全接管。</div>
+        </div>
+
+        <div id="panel-daw" class="tab-panel" role="tabpanel" aria-labelledby="tab-daw" hidden>
+          <h3>DAW 宿主混音监听（Cubase / Nuendo / Reaper / Logic Pro / Studio One）</h3>
+          <ol class="steps">
+            <li><strong>插件路径</strong>：Windows 将 <code>Auralis 360.vst3</code> 放入 <code>C:\Program Files\Common Files\VST3\</code>；macOS 安装器已自动部署 VST3 与 AU。</li>
+            <li>在宿主中新建 <strong>7.1.4</strong> 或 <strong>9.1.6</strong> 监听总线 / Control Room 轨，插入 <strong>Auralis 360</strong>（无需虚拟声卡）。</li>
+            <li>顶部选择 <strong>真棚 BRIR</strong>（可拖入自测 <code>.wav</code> / <code>.aural</code> / <code>.srir</code>）或切换 <strong>虚拟声学棚</strong> 与参考监听音箱。</li>
+            <li>在「耳机校准」中选择你的耳机型号（249 款 AutoEq 预设），并用「头耳模型匹配」完成个人参数匹配后即可开始混音。</li>
+          </ol>
+          <div class="tip">提示：使用底部 <strong>Bypass</strong>（带 K 加权响度配平）与 <strong>A/B 对比槽</strong>，可客观对比不同房间与缩混制式的频响与声场表现。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>常见问题（FAQ）</h2>
+        </div>
+        <div class="accordion">
+          <details>
+            <summary>打开独立版后没有声音怎么办？</summary>
+            <div class="faq-body">
+              请按顺序排查 3 点：① 系统或播放器输出是否已指向虚拟声卡（Mac 为 <code>BlackHole 16ch</code>，Win 为 <code>VB-Cable</code> / <code>VBMatrix</code>）；② Auralis 360 音频设置里的「物理输出」是否指向了你正在佩戴的耳机；③ 主界面是否误点 <code>Mute</code> 或将 <code>MASTER</code> 推到了最低。
+            </div>
+          </details>
+          <details>
+            <summary>为什么听起来发闷或声像糊在一起？</summary>
+            <div class="faq-body">
+              最常见原因是<strong>叠加了双重空间音效</strong>。请务必关闭系统自带空间音效（Windows Sonic / Dolby Access / macOS 耳机头部追踪）、游戏耳机驱动里的虚拟 7.1 以及音乐播放器自带的环绕与均衡器，只保留 Auralis 360 单独渲染。
+            </div>
+          </details>
+          <details>
+            <summary>如何导入自己的录音棚脉冲文件？</summary>
+            <div class="faq-body">
+              直接把多声道 <code>.wav</code>（2N 声道交错排列）、<code>.aural</code> 档案或 4 阶 HOA <code>.srir</code> 文件拖进 Auralis 360 主窗口松开，即可无缝热切换。
+            </div>
+          </details>
+          <details>
+            <summary>以后有新版本如何升级？</summary>
+            <div class="faq-body">
+              点击软件顶栏 <code>设置 → 关于 → 检查更新</code>，内置国内多线路自动拉取更新清单并进行 SHA-256 完整性校验，一键完成升级。
+            </div>
+          </details>
+          <details>
+            <summary>支持 Pro Tools（AAX）或自带个人耳道测量吗？</summary>
+            <div class="faq-body">
+              不支持。本软件专注跨平台桌面端与 VST3 / AU 宿主监听，<strong>不包含 Pro Tools (AAX)</strong>、商业内核级虚拟声卡驱动与个体耳道实测硬件套件。
+            </div>
+          </details>
+        </div>
+
+        <div class="notice" style="margin-top:28px;">
+          <strong>开源致谢与许可说明：</strong>聆境 · Auralis 360 软件本体为闭源免费分发，基于 JUCE 8 构建；参考并致谢 AutoEq（MIT）开源耳机校准库、SADIE II（University of York）公开头耳与房间脉冲数据，macOS 安装包内附开源虚拟音频驱动 BlackHole 16ch。问题反馈请前往 <a href="https://github.com/still3k/Auralis-360/issues" target="_blank" rel="noopener">GitHub Issues</a>。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 聆境 · Auralis 360 · 跨平台多声道双耳空间音频监听软件</div>
+      <div>
+        <a href="https://github.com/still3k/Auralis-360" target="_blank" rel="noopener">GitHub 主页</a> ·
+        <a href="https://github.com/still3k/Auralis-360/releases" target="_blank" rel="noopener">全部历史版本</a> ·
+        <a href="https://github.com/still3k/Auralis-360/issues" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 1. 明暗主题两态切换（遵循 Modern Web Guidance） */
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      var themeBtn = document.getElementById('themeToggle');
+      var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function getCurrentScheme() {
+        var c = meta.content;
+        if (c === 'light' || c === 'dark') return c;
+        return mqDark.matches ? 'dark' : 'light';
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var target = getCurrentScheme() === 'dark' ? 'light' : 'dark';
+        var sys = mqDark.matches ? 'dark' : 'light';
+        try {
+          if (target === sys) {
+            localStorage.removeItem('color-scheme');
+            meta.content = 'light dark';
+          } else {
+            localStorage.setItem('color-scheme', target);
+            meta.content = target;
+          }
+        } catch (e) {
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'color-scheme') {
+          meta.content = e.newValue || 'light dark';
+        }
+      });
+
+      /* 2. 场景教程 Tabs */
+      var tabs = document.querySelectorAll('[role="tab"]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !active;
+          });
+        });
+      });
+
+      /* 3. 国内多线路镜像切换 + 实时拉取 latest.json */
+      var mirrorSelect = document.getElementById('mirrorSelect');
+      var heroWinBtn = document.getElementById('heroWinBtn');
+      var dlWinZip = document.getElementById('dlWinZip');
+      var dlWinExe = document.getElementById('dlWinExe');
+      var latestVer = '1.4.12';
+
+      function syncLinks() {
+        var base = mirrorSelect.value;
+        var zipUrl = base + 'Auralis_360_Win_Latest.zip';
+        var exeUrl = base + 'Auralis_360_v' + latestVer + '.exe';
+        heroWinBtn.href = zipUrl;
+        dlWinZip.href = zipUrl;
+        dlWinExe.href = exeUrl;
+      }
+
+      mirrorSelect.addEventListener('change', syncLinks);
+      syncLinks();
+
+      var manifestUrls = [
+        'https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/latest.json',
+        'https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/latest.json',
+        'https://cdn.jsdelivr.net/gh/still3k/Auralis-360@main/releases/latest.json'
+      ];
+
+      (async function fetchLatest() {
+        for (var i = 0; i < manifestUrls.length; i++) {
+          try {
+            var res = await fetch(manifestUrls[i], { cache: 'no-store' });
+            if (!res.ok) continue;
+            var data = await res.json();
+            if (data && data.version) {
+              latestVer = String(data.version).replace(/^v/i, '');
+              document.getElementById('verBadge').textContent = 'v' + latestVer;
+              document.getElementById('relVer').textContent = 'v' + latestVer;
+              if (data.notes) document.getElementById('relNotes').textContent = data.notes;
+              if (data.sha256) document.getElementById('relSha').textContent = data.sha256;
+              syncLinks();
+              document.getElementById('liveStatus').textContent = '版本已实时同步（v' + latestVer + '）';
+              break;
+            }
+          } catch (e) {}
+        }
+      })();
+
+      /* 4. 复制 SHA-256 */
+      var copyBtn = document.getElementById('copyShaBtn');
+      copyBtn.addEventListener('click', function () {
+        var text = document.getElementById('relSha').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = '已复制 ✓';
+            setTimeout(function () { copyBtn.textContent = '复制校验码'; }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
