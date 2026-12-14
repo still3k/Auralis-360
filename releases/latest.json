@@ -1,6 +1,6 @@
 {
     "version":  "1.4.12",
-    "sha256":  "f8a49d39df2826885d7fdcb4ad7ba0c82a72a776da663c710e6495001b238b49",
+    "sha256": "1d4ba19ceec7cbc34d2b969e325694aa3c7ef4313bca55bc60213a13e3b38366",
     "notes":  "v1.4.12：全新双引擎虚拟声学棚（9套专业声学房间预设 + 11款参考监听音箱FIR建模 + 氛围/尺度/天空仰角实时调节）、4阶.srir全空间MagLS换头与K加权响度配平，修复Windows原地热更新单实例锁竞态与自动代理降级直连",
     "urls":  [
                  "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.12.exe",
