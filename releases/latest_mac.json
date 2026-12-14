@@ -1,0 +1,11 @@
+{
+    "version": "1.4.12",
+    "sha256": "3fd9fe20f32fe8c9364d9d27d56235f3e760b2f9940a9168db1583773f8448fa",
+    "notes": "v1.4.12 macOS 一键安装包：双引擎虚拟声学棚（9套房间+11款参考音箱建模）+ 4阶.srir全空间换头 + BlackHole 16ch 虚拟声卡与自动 7.1.4/9.1.6 通道配置",
+    "urls": [
+        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_macOS_Latest.dmg",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_macOS_Latest.dmg",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_macOS_Latest.dmg",
+        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_macOS_Latest.dmg"
+    ]
+}

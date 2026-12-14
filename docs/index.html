@@ -859,11 +859,11 @@
               <li>macOS Apple Music 7.1.4 杜比全景声开箱直通。</li>
             </ul>
             <div class="dl-actions">
-              <a class="btn btn-glow" href="https://github.com/still3k/Auralis-360/releases" target="_blank" rel="noopener">
-                前往 Releases 下载 macOS 版
+              <a id="dlMacDmg" class="btn btn-glow" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_macOS_Latest.dmg">
+                下载 macOS 镜像 (.dmg)
               </a>
-              <a class="btn btn-glass" href="https://github.com/still3k/Auralis-360" target="_blank" rel="noopener">
-                GitHub 仓库
+              <a id="dlMacPkg" class="btn btn-glass" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_macOS_Latest.pkg">
+                一键安装器 (.pkg)
               </a>
             </div>
           </div>
@@ -873,7 +873,7 @@
           <div><strong>实时版本：</strong><span id="relVer">v1.4.12</span> · <span id="relNotes" style="color:var(--sub);">全新双引擎虚拟声学棚（9套房间+11款参考音箱建模）、4阶.srir全空间换头与热更新稳定性修复</span></div>
           <div class="sha-line">
             <span>Windows 主程序 SHA-256：</span>
-            <code id="relSha">f8a49d39df2826885d7fdcb4ad7ba0c82a72a776da663c710e6495001b238b49</code>
+            <code id="relSha">1d4ba19ceec7cbc34d2b969e325694aa3c7ef4313bca55bc60213a13e3b38366</code>
             <button id="copyShaBtn" class="copy-btn" type="button">复制校验码</button>
           </div>
         </div>
@@ -1174,6 +1174,8 @@
       var heroWinBtn = document.getElementById('heroWinBtn');
       var dlWinZip = document.getElementById('dlWinZip');
       var dlWinExe = document.getElementById('dlWinExe');
+      var dlMacDmg = document.getElementById('dlMacDmg');
+      var dlMacPkg = document.getElementById('dlMacPkg');
       var latestVer = '1.4.12';
 
       function syncLinks() {
@@ -1181,6 +1183,8 @@
         heroWinBtn.href = base + 'Auralis_360_Win_Latest.zip';
         dlWinZip.href = base + 'Auralis_360_Win_Latest.zip';
         dlWinExe.href = base + 'Auralis_360_v' + latestVer + '.exe';
+        if (dlMacDmg) dlMacDmg.href = base + 'Auralis_360_macOS_Latest.dmg';
+        if (dlMacPkg) dlMacPkg.href = base + 'Auralis_360_macOS_Latest.pkg';
       }
       mirrorSelect.addEventListener('change', syncLinks);
       syncLinks();
