@@ -1,10 +1,11 @@
 {
-    "version": "1.4.1",
-    "sha256": "e1d27428e8b162cd9ee4716a7104a3cccd10c61dc49ed86695e94fadcfc814fe",
-    "notes": "v1.4.1：新增 53 套国际标准扬声器制式与 242 组缩混兼容矩阵、内置 249 款开源 AutoEq 耳机校准预设库，新增 SADIE II 同源公开 5 套精确左右镜像对称头耳模型（KU 100 / KEMAR / 大耳 H8 / 中耳 H12 / 小耳 H3）真棚 BRIR 直达声换头与三参数（头围/耳屏距/耳廓高）自动匹配",
-    "urls": [
-        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.1.exe",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.1.exe",
-        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.1.exe"
-    ]
+    "version":  "1.4.12",
+    "sha256":  "f8a49d39df2826885d7fdcb4ad7ba0c82a72a776da663c710e6495001b238b49",
+    "notes":  "v1.4.12：全新双引擎虚拟声学棚（9套专业声学房间预设 + 11款参考监听音箱FIR建模 + 氛围/尺度/天空仰角实时调节）、4阶.srir全空间MagLS换头与K加权响度配平，修复Windows原地热更新单实例锁竞态与自动代理降级直连",
+    "urls":  [
+                 "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.12.exe",
+                 "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.12.exe",
+                 "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.12.exe",
+                 "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.4.12.exe"
+             ]
 }
