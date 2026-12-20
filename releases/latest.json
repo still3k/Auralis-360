@@ -1,11 +1,11 @@
 {
-    "version":  "1.5.0",
-    "sha256":  "fd4e1111462be62ae160b0de483e28d9d6eb8459dd88a81bd6f0f07b69478454",
-    "notes":  "v1.5.0：实时前馈闭环 ITU-R BS.1770-4 K-加权响度对齐（真棚/虚拟棚/EQ/Bypass 0.0 dB 精准盲测）、.aural 打包阶段无损对称校准、直达声换头极性与高频精修及 960x600 浮卡式 3D 主舞台",
-    "urls":  [
-                 "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.0.exe",
-                 "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.0.exe",
-                 "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.0.exe",
-                 "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.0.exe"
-             ]
+    "version": "1.5.1",
+    "sha256": "124c258d2fd20150a1d8957eca76e0920bfaf18666ad23fc1cd0d5d8fc024404",
+    "notes": "v1.5.1：Solo/Mute 隔离状态冻结实时响度对齐（保持单声道真实相对电平）、方位快捷监听组（前LR/左/右）适配动态激活路由",
+    "urls": [
+        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe",
+        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe"
+    ]
 }
