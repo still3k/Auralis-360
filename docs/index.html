@@ -874,10 +874,10 @@
           <div class="dl-box">
             <div>
               <h3>Windows 64-bit</h3>
-              <div class="dl-sub">Windows 10 / 11 · Standalone + Runtime · 约 8 MB</div>
+              <div class="dl-sub">Windows 10 / 11 · 免虚拟声卡直通 · Standalone + Runtime · 约 8 MB</div>
               <ul class="dl-list">
-                <li>便携压缩包内含独立主程序、运行库与图文说明，解压即用；</li>
-                <li>支持实体 ASIO 声卡直连与系统 WASAPI 音频桥接；</li>
+                <li><strong>免装虚拟声卡</strong>：内置全流媒体免驱直通引擎，解压保留 <code>runtime</code> 文件夹即可直接听歌看片；</li>
+                <li>支持实体 ASIO 声卡直连，也兼容虚拟声卡 WASAPI 桥接（仅打游戏/接管网页时按需选装）；</li>
                 <li>软件内「设置 → 关于 → 检查更新」支持一键国内镜像热更新。</li>
               </ul>
             </div>
@@ -945,26 +945,27 @@
         </div>
 
         <div class="tabs" role="tablist" aria-label="平台使用指南">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-mac" id="tab-mac">macOS · Apple Music 7.1.4</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-win" id="tab-win">Windows · 听歌 / 全景声 / 游戏</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-win" id="tab-win">Windows · 听歌 / 看片（免虚拟声卡）</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mac" id="tab-mac">macOS · Apple Music 7.1.4</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-daw" id="tab-daw">DAW · 专业混音插件</button>
         </div>
 
-        <div id="panel-mac" class="tab-panel" role="tabpanel" aria-labelledby="tab-mac">
+        <div id="panel-win" class="tab-panel" role="tabpanel" aria-labelledby="tab-win">
+          <ol>
+            <li><strong>解压并启动（无需装虚拟声卡）</strong>：将便携压缩包完整解压（保留同目录下的 <code>runtime</code> 文件夹），双击运行 <strong>Auralis 360.exe</strong>。</li>
+            <li><strong>确认物理输出</strong>：软件默认输入源已是 <code>全流媒体免驱直通</code>，点击右上角「设置 → 音频与系统设置」，确认<strong>物理输出</strong>指向你正在戴的耳机或声卡即可（请关闭物理耳机上的 Windows Sonic / Dolby Access 等二次音效）。</li>
+            <li><strong>直接播放即可接管</strong>：打开 <strong>QQ 音乐、网易云音乐、酷狗、B 站客户端、Apple Music、Foobar2000、PotPlayer</strong> 直接播歌（若播放器早于本软件打开，重开一次播放器或切一首歌即可自动接入）。</li>
+            <li><strong>畅听真 7.1.4 杜比全景声</strong>：QQ 音乐在播放栏勾选 <strong>「杜比音质」</strong> 并关闭播放器自带音效即可 12 声道直通；Windows 版 Apple Music 设为「杜比全景声始终打开」并配合 <a href="https://github.com/BestGreed/NativeSpatialPipe" target="_blank" rel="noopener">NSp</a> 同样<strong>无需虚拟声卡</strong>直通 7.1.4。</li>
+            <li><strong>进阶可选（仅打游戏 / 接管浏览器网页声音）</strong>：平时听歌看片完全不用装虚拟声卡；仅当需要给 3A 游戏（零注入防反作弊）或 Chrome/Edge 网页开空间音频时，再按需选装 <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">VB-Cable</a> 或 <a href="https://vb-audio.com/Matrix/" target="_blank" rel="noopener">VB-Audio Matrix</a> 并在输入源中切换即可。</li>
+          </ol>
+        </div>
+
+        <div id="panel-mac" class="tab-panel" role="tabpanel" aria-labelledby="tab-mac" hidden>
           <ol>
             <li>打开安装包并运行 <code>一键安装 Auralis 360.pkg</code>，自动装齐 App、VST3/AU 与 <strong>BlackHole 16ch</strong>。</li>
             <li>首次启动若提示“无法验证开发者”，前往「系统设置 → 隐私与安全性」底部点击 <strong>仍要打开</strong>。</li>
             <li>启动 Auralis 360，软件会自动将系统输出切至 <code>BlackHole 16ch (7.1.4)</code> 并直通当前耳机。</li>
             <li>在 Apple Music「设置 → 播放」中将杜比全景声设为 <strong>始终打开</strong>，同时关闭系统自带空间音频。</li>
-          </ol>
-        </div>
-
-        <div id="panel-win" class="tab-panel" role="tabpanel" aria-labelledby="tab-win" hidden>
-          <ol>
-            <li>安装标准虚拟声卡：日常听歌推荐 <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">VB-Cable</a>；7.1.4/9.1.6 全景声与游戏推荐 <a href="https://vb-audio.com/Matrix/" target="_blank" rel="noopener">VB-Audio Matrix</a>。</li>
-            <li>在软件「设置 → 音频与系统设置」中，<strong>输入源</strong>选择虚拟声卡，<strong>物理输出</strong>选择实体耳机或 ASIO 声卡。</li>
-            <li>将 Windows 默认播放设备切至虚拟声卡，并关闭物理耳机上的 Windows Sonic / Dolby Access 等二次音效。</li>
-            <li><strong>QQ 音乐 7.1.4</strong> 路由选 <code>标准 7.1.4 / QQ音乐 (SMPTE)</code>；<strong>Windows 版 Apple Music 全景声</strong> 搭配 <a href="https://github.com/BestGreed/NativeSpatialPipe" target="_blank" rel="noopener">NSp</a> 指向 <code>VB-Audio Matrix</code> 即可满血 12/16 声道渲染。</li>
           </ol>
         </div>
 
@@ -979,7 +980,7 @@
         <div class="faq-block" aria-label="常见问题">
           <details>
             <summary>打开独立版没有声音怎么排查？</summary>
-            <div class="faq-answer">依次确认三项：① 系统或播放器输出是否已指向虚拟声卡；② Auralis 360 物理输出是否指向正在佩戴的耳机；③ 主界面是否误点 Mute 或把 MASTER 推子拉到最低。</div>
+            <div class="faq-answer">依次确认四项：① 解压时是否完整保留了同级 <code>runtime</code> 文件夹；② 若音乐客户端在 Auralis 360 之前就已打开，请重开一次播放器或切一首歌触发免驱接管；③ 软件内「物理输出」是否指向正在佩戴的耳机；④ 主界面是否误点 Mute 或把 MASTER 推子拉到最低。</div>
           </details>
           <details>
             <summary>听起来发闷、混响过重或声像发虚是什么原因？</summary>
