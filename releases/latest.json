@@ -1,11 +1,11 @@
 {
-    "version": "1.5.1",
-    "sha256": "124c258d2fd20150a1d8957eca76e0920bfaf18666ad23fc1cd0d5d8fc024404",
-    "notes": "v1.5.1：Solo/Mute 隔离状态冻结实时响度对齐（保持单声道真实相对电平）、方位快捷监听组（前LR/左/右）适配动态激活路由",
+    "version": "1.5.2",
+    "sha256": "8b7d682b71ce26ec91c76883b652bdc5599331ff7f63427c7de586e5ca40d736",
+    "notes": "v1.5.2：低延迟 6DoF 头部追踪（5 种 OSC + OpenTrack UDP）、哈斯效应平移时间差、头围 ITD 微调、SFace 防抢脸低延迟追脸与 3D 视野光锥高反馈",
     "urls": [
-        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe",
-        "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe",
-        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.1.exe"
+        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe",
+        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe"
     ]
 }

@@ -650,7 +650,7 @@
         <a href="#download">高速下载</a>
         <a href="#guide">教程与 FAQ</a>
       </nav>
-      <a class="nav-cta" href="#download">免费下载 <span id="navVer">v1.5.0</span></a>
+      <a class="nav-cta" href="#download">免费下载 <span id="navVer">v1.5.2</span></a>
     </header>
   </div>
 
@@ -660,7 +660,7 @@
       <div class="container">
         <div class="hero-pill">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>全新 <strong id="verBadge">v1.5.0</strong> · 实时闭环 K-加权响度对齐 + .aural 无损对称校准 + 3D 浮卡主舞台</span>
+          <span>全新 <strong id="verBadge">v1.5.2</strong> · 低延迟 6DoF 头部追踪 + 哈斯效应平移 + 头围 ITD 微调 + 3D 视野光锥</span>
         </div>
         <h1>把百万级 7.1.4 全景声棚，<br/>装进你的监听耳机。</h1>
         <p class="hero-sub">
@@ -690,7 +690,7 @@
         <div class="stage-wrap">
           <div id="tiltCard" class="stage-frame">
             <div class="stage-inner">
-              <img src="assets/ui_main_cn.png?v=1.5.0" alt="聆境 Auralis 360 v1.5.0 旗舰监听主界面" loading="eager" />
+              <img src="assets/ui_main_cn.png?v=1.5.2" alt="聆境 Auralis 360 v1.5.2 旗舰监听主界面" loading="eager" />
               <div class="stage-bar">
                 <div class="stage-tags">
                   <span class="chip">0 延迟 MIMO 频域卷积</span>
@@ -844,7 +844,7 @@
               <a id="dlWinZip" class="btn btn-glow" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_Win_Latest.zip">
                 下载便携压缩包 (.zip)
               </a>
-              <a id="dlWinExe" class="btn btn-glass" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.0.exe">
+              <a id="dlWinExe" class="btn btn-glass" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe">
                 仅主程序 (.exe)
               </a>
             </div>
@@ -870,10 +870,10 @@
         </div>
 
         <div class="sha-bar">
-          <div><strong>实时版本：</strong><span id="relVer">v1.5.0</span> · <span id="relNotes" style="color:var(--sub);">实时闭环 ITU-R BS.1770-4 K-加权响度对齐、.aural 打包无损对称校准、直达声换头精修与 3D 浮卡主舞台</span></div>
+          <div><strong>实时版本：</strong><span id="relVer">v1.5.2</span> · <span id="relNotes" style="color:var(--sub);">低延迟 6DoF 头部追踪（5 种 OSC + OpenTrack UDP）、哈斯效应平移时间差、头围 ITD 微调、SFace 防抢脸低延迟追脸与 3D 视野光锥高反馈</span></div>
           <div class="sha-line">
             <span>Windows 主程序 SHA-256：</span>
-            <code id="relSha">fd4e1111462be62ae160b0de483e28d9d6eb8459dd88a81bd6f0f07b69478454</code>
+            <code id="relSha">8b7d682b71ce26ec91c76883b652bdc5599331ff7f63427c7de586e5ca40d736</code>
             <button id="copyShaBtn" class="copy-btn" type="button">复制校验码</button>
           </div>
         </div>
@@ -1176,7 +1176,7 @@
       var dlWinExe = document.getElementById('dlWinExe');
       var dlMacDmg = document.getElementById('dlMacDmg');
       var dlMacPkg = document.getElementById('dlMacPkg');
-      var latestVer = '1.5.0';
+      var latestVer = '1.5.2';
 
       function syncLinks() {
         var base = mirrorSelect.value;
