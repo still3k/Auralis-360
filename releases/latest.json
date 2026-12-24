@@ -1,11 +1,11 @@
 {
-    "version": "1.5.2",
-    "sha256": "8b7d682b71ce26ec91c76883b652bdc5599331ff7f63427c7de586e5ca40d736",
-    "notes": "v1.5.2：低延迟 6DoF 头部追踪（5 种 OSC + OpenTrack UDP）、哈斯效应平移时间差、头围 ITD 微调、SFace 防抢脸低延迟追脸与 3D 视野光锥高反馈",
+    "version": "1.5.3",
+    "sha256": "d2d55be8fa5cf315787258094b7cee659055375d4d0045720236ee44061205d2",
+    "notes": "v1.5.3：AVX2/NEON SIMD FFT 4 级时间切片零尖峰卷积、原生 AES69 .sofa 流式多角度头追、4 阶 HOA .srir 实时 3DoF 球谐旋转、HpTF 离线预卷积真 0 延迟与 Monitor EQ 宿主自动化",
     "urls": [
-        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe",
-        "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe",
-        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe"
+        "https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.3.exe",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.3.exe",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.3.exe",
+        "https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.3.exe"
     ]
 }

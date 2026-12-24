@@ -671,7 +671,7 @@
       <a class="brand" href="#top">
         <img src="assets/app_icon.png" alt="" width="26" height="26" />
         <span>聆境 · Auralis 360</span>
-        <span class="brand-ver" id="navVer">v1.5.2</span>
+        <span class="brand-ver" id="navVer">v1.5.3</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#lab">声场模型</a>
@@ -715,7 +715,7 @@
               </select>
             </div>
             <div class="release-note-line">
-              <strong id="verBadge">v1.5.2</strong> · <span id="liveStatus">低延迟 6DoF 头部追踪、哈斯效应平移时间差、头围 ITD 微调与 3D 视野光锥</span>
+              <strong id="verBadge">v1.5.3</strong> · <span id="liveStatus">AVX2/NEON 4 级时间切片卷积、原生 AES69 .sofa 流式多角度头追、4 阶 HOA 实时 3DoF 与 HpTF 真 0 延迟</span>
             </div>
           </div>
         </div>
@@ -885,7 +885,7 @@
               <a id="dlWinZip" class="btn btn-primary" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_Win_Latest.zip">
                 便携压缩包 (.zip)
               </a>
-              <a id="dlWinExe" class="btn btn-secondary" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.2.exe">
+              <a id="dlWinExe" class="btn btn-secondary" href="https://ghfast.top/https://raw.githubusercontent.com/still3k/Auralis-360/main/releases/Auralis_360_v1.5.3.exe">
                 仅主程序 (.exe)
               </a>
             </div>
@@ -914,12 +914,12 @@
 
         <div class="checksum-bar">
           <div>
-            <strong>当前版本：</strong><span class="mono" id="relVer">v1.5.2</span>
-            <span style="color:var(--ink-2);" id="relNotes"> · 低延迟 6DoF 头部追踪（5 种 OSC + OpenTrack UDP）、哈斯效应平移时间差、头围 ITD 微调、SFace 防抢脸低延迟追脸与 3D 视野光锥高反馈</span>
+            <strong>当前版本：</strong><span class="mono" id="relVer">v1.5.3</span>
+            <span style="color:var(--ink-2);" id="relNotes"> · AVX2/NEON SIMD FFT 4 级时间切片零尖峰卷积、原生 AES69 .sofa 流式多角度头追、4 阶 HOA .srir 实时 3DoF 球谐旋转、HpTF 离线预卷积真 0 延迟与 Monitor EQ 宿主自动化</span>
           </div>
           <div class="checksum-line">
             <span style="color:var(--ink-3);">Windows EXE SHA-256</span>
-            <code id="relSha">8b7d682b71ce26ec91c76883b652bdc5599331ff7f63427c7de586e5ca40d736</code>
+            <code id="relSha">d2d55be8fa5cf315787258094b7cee659055375d4d0045720236ee44061205d2</code>
             <button type="button" class="copy-btn" data-copy="relSha">复制</button>
           </div>
           <div class="checksum-line">
@@ -1219,7 +1219,7 @@
       var dlWinExe = document.getElementById('dlWinExe');
       var dlMacDmg = document.getElementById('dlMacDmg');
       var dlMacPkg = document.getElementById('dlMacPkg');
-      var latestVer = '1.5.2';
+      var latestVer = '1.5.3';
 
       function syncLinks() {
         var base = mirrorSelect.value;
